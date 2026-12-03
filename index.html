@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saldaña Product Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: sticky index bar, a hero with the thesis, a ranked list of nine case studies, then one long case file per role. Ink and teal on a cool paper, amber only as the step marker. */
+:root{
+  --bg:#F3F3EE; --surface:#E8E8E0; --fg:#14172B; --mute:#4B5068; --line:#D3D3C8;
+  --accent:#0F6B75; --hl:#F2A93B;
+  --f-head:'Space Grotesk',Arial,sans-serif; --f-body:'Inter',Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#0F1220;--surface:#1A1F36;--fg:#ECEBE6;--mute:#AEB3C9;--line:#2C3252;--accent:#6FD0D8;--hl:#F2A93B;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0F1220;--surface:#1A1F36;--fg:#ECEBE6;--mute:#AEB3C9;--line:#2C3252;--accent:#6FD0D8;--hl:#F2A93B;color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1.0625rem/1.6 var(--f-body);-webkit-text-size-adjust:100%;
+  padding-block:0 3rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--hl);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin-inline:auto}
+
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:1120px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-block:.9rem}
+.brand{font:600 1.1rem var(--f-head);color:var(--fg);text-decoration:none;white-space:nowrap}
+.top nav{display:flex;gap:1.4rem;overflow-x:auto;min-width:0}
+.top nav a{color:var(--mute);text-decoration:none;font-size:.95rem;white-space:nowrap}
+.top nav a:hover{color:var(--fg)}
+
+.hero{padding-block:4rem 2.5rem}
+.eyebrow,.label{font:600 .8rem/1.4 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 1rem}
+h1{font:600 clamp(2.6rem,7vw,4.6rem)/1.02 var(--f-head);letter-spacing:-.02em;margin:0 0 1.25rem}
+.lead{font:500 clamp(1.3rem,2.6vw,1.75rem)/1.35 var(--f-head);max-width:42ch;margin:0 0 1rem;text-wrap:balance}
+.sublead{color:var(--mute);max-width:62ch;margin:0}
+
+.metrics{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.5rem}
+.metrics li{border-top:1px solid var(--line);padding-top:.8rem;min-width:0}
+.num{display:block;font:600 clamp(2rem,4vw,2.8rem)/1.05 var(--f-head);color:var(--accent);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.cap{display:block;color:var(--mute);font-size:.98rem;margin-top:.35rem}
+
+.sec{font:600 clamp(1.6rem,3vw,2.2rem)/1.1 var(--f-head);letter-spacing:-.01em;margin:0 0 .75rem}
+.note{color:var(--mute);font-size:.95rem;margin:1.25rem 0 0;max-width:70ch}
+
+.index{list-style:none;margin:1.5rem 0 0;padding:0;border-top:1px solid var(--fg)}
+.index li{border-bottom:1px solid var(--line)}
+.index a{display:grid;grid-template-columns:3rem minmax(0,1.6fr) minmax(0,1fr);gap:1rem;padding:1rem .5rem;color:var(--fg);text-decoration:none;align-items:baseline}
+.index a:hover{background:var(--surface)}
+.ix-n{font:600 .9rem var(--f-head);color:var(--mute)}
+.ix-t{font:600 1.15rem/1.3 var(--f-head)}
+.ix-t small{display:block;font:400 .95rem var(--f-body);color:var(--mute);margin-top:.15rem}
+.ix-m{color:var(--accent);font-weight:600}
+
+.case{margin-top:4rem;padding-top:3.5rem;border-top:1px solid var(--fg);scroll-margin-top:4.5rem}
+.case h2{font:600 clamp(1.9rem,4vw,2.9rem)/1.08 var(--f-head);letter-spacing:-.015em;margin:0 0 1rem;text-wrap:balance;max-width:24ch}
+.summary{max-width:62ch;color:var(--mute);font-size:1.15rem;margin:0}
+.subh{font:600 .8rem/1.3 var(--f-body);letter-spacing:.12em;text-transform:uppercase;margin:3rem 0 1.25rem;padding-bottom:.6rem;border-bottom:1px solid var(--line)}
+
+.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem}
+.steps.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.steps.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.steps li{counter-increment:s;border-top:3px solid var(--hl);padding-top:.8rem;min-width:0}
+.steps li::before{content:counter(s);display:block;font:600 .85rem var(--f-head);color:var(--mute);margin-bottom:.25rem}
+.steps h3,.card h3{font:600 1.2rem/1.2 var(--f-head);margin:0 0 .5rem}
+.steps p,.card p,.card li{color:var(--mute);font-size:1rem;margin:0}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.cards.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--surface);border-radius:12px;padding:1.3rem 1.4rem;min-width:0}
+.card .tag{display:block;font:600 .75rem/1.3 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.5rem}
+.plain{margin:.3rem 0 0;padding-left:1.1rem}
+.plain li{margin:0 0 .35rem}
+
+.chiprow{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:0 0 .9rem}
+.chiprow .k{flex:0 0 11rem;font:600 .75rem/1.3 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.chip{background:var(--surface);padding:.4rem .85rem;border-radius:999px;font-size:.95rem}
+.chip.hl{background:var(--hl);color:#14172B;font-weight:600}
+
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:460px}
+th,td{text-align:left;padding:.7rem .9rem;border-bottom:1px solid var(--line)}
+th{font:600 .78rem/1.3 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+td:first-child{font-weight:500}
+
+.contact{margin-top:4rem;padding-top:3.5rem;border-top:1px solid var(--fg);scroll-margin-top:4.5rem}
+.mail{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;margin:1.25rem 0 .5rem}
+.mail span{font:500 1.35rem var(--f-head);overflow-wrap:anywhere}
+button{font:500 .95rem var(--f-body);color:var(--fg);background:transparent;border:1px solid var(--fg);border-radius:999px;padding:.45rem 1.1rem;cursor:pointer}
+button:hover{background:var(--surface)}
+.foot{margin-top:3rem;color:var(--mute);font-size:.9rem}
+.early,.tools{scroll-margin-top:4.5rem}
+section.block{margin-top:4rem;padding-top:3.5rem;border-top:1px solid var(--fg)}
+
+@media (max-width:980px){.cards.c4,.steps.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .cards.c2,.cards.c3,.cards.c4,.steps.c3,.steps.c4{grid-template-columns:1fr}
+  .index a{grid-template-columns:2.2rem minmax(0,1fr)}
+  .ix-m{grid-column:2}
+  .hero{padding-block:2.5rem 1.5rem}
+  .chiprow .k{flex-basis:100%}
+}
+</style>
+</head>
+<body>
+
+
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#top">David Saldaña</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a><a href="#early">Early career</a><a href="#toolkit">Toolkit</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+<section class="hero">
+  <p class="eyebrow">Product leadership · DTC subscriptions, CRM and customer data</p>
+  <h1>David Saldaña</h1>
+  <p class="lead">I help direct-to-consumer media and e-commerce brands turn data, AI and MarTech into sustainable subscriber growth.</p>
+  <p class="sublead">11+ years leading enterprise product teams across SVOD, global e-commerce, SaaS and health tech. M.A., Certified Scrum Product Owner.</p>
+  <ul class="metrics">
+    <li><span class="num">$100M+</span><span class="cap">revenue impact across my roles</span></li>
+    <li><span class="num">17%</span><span class="cap">initial cut in voluntary churn at Hallmark+</span></li>
+    <li><span class="num">&gt;$35M</span><span class="cap">ARR from DTC Autoship &amp; Save at iHerb</span></li>
+    <li><span class="num">40%</span><span class="cap">client retention lift at TI Health</span></li>
+  </ul>
+</section>
+
+<section id="work">
+  <h2 class="sec">Selected work</h2>
+  <p class="note">Each case study is redrawn from my own work. Internal names, vendors and figures are generalized or left out.</p>
+  <ol class="index">
+    <li><a href="#cs-lifecycle"><span class="ix-n">01</span><span class="ix-t">Hallmark+ subscriber lifecycle<small>Churn, onboarding and win-back</small></span><span class="ix-m">17% initial churn cut</span></a></li>
+    <li><a href="#cs-esp"><span class="ix-n">02</span><span class="ix-t">Multi-brand ESP consolidation<small>Email, SMS and push on one platform</small></span><span class="ix-m">4 brands, SMS compliant</span></a></li>
+    <li><a href="#cs-stack"><span class="ix-n">03</span><span class="ix-t">The SVOD MarTech stack<small>CRM, product data and lifecycle data</small></span><span class="ix-m">End-to-end ownership</span></a></li>
+    <li><a href="#cs-funnel"><span class="ix-n">04</span><span class="ix-t">Hallmark+ signup funnel teardown<small>Trial, plans and payment</small></span><span class="ix-m">7-day trial, 4 test ideas</span></a></li>
+    <li><a href="#cs-mattel"><span class="ix-n">05</span><span class="ix-t">Mattel marketing data and measurement<small>Operating model and learning agenda</small></span><span class="ix-m">&gt;40 hours a month saved</span></a></li>
+    <li><a href="#cs-cdp"><span class="ix-n">06</span><span class="ix-t">MarTech and CDP implementation<small>Company withheld</small></span><span class="ix-m">Headless CRM approved</span></a></li>
+    <li><a href="#cs-iherb"><span class="ix-n">07</span><span class="ix-t">iHerb personalization and subscriptions<small>AI/ML, identity, messaging apps, Autoship</small></span><span class="ix-m">27% revenue lift</span></a></li>
+    <li><a href="#cs-ti"><span class="ix-n">08</span><span class="ix-t">TI Health data intelligence<small>DOME platform and AFFINITI</small></span><span class="ix-m">40% client retention lift</span></a></li>
+    <li><a href="#cs-truecar"><span class="ix-n">09</span><span class="ix-t">TrueCar consumer engagement and programs<small>Email, data flows and OEM incentives</small></span><span class="ix-m">$35M YOY platform</span></a></li>
+  </ol>
+</section>
+
+<!-- 01 -->
+<article class="case" id="cs-lifecycle">
+  <p class="label">Case study 01 · Hallmark Media</p>
+  <h2>Hallmark+ subscriber lifecycle</h2>
+  <p class="summary">As director of product for SVOD, data and CRM, I worked to protect subscriber value through a highly seasonal content calendar.</p>
+  <ul class="metrics">
+    <li><span class="num">17%</span><span class="cap">initial cut in voluntary churn from AI-driven targeting</span></li>
+    <li><span class="num">&gt;30%</span><span class="cap">lift in conversion activity from personalized onboarding</span></li>
+    <li><span class="num">2%</span><span class="cap">week-over-week growth in active users</span></li>
+  </ul>
+  <h3 class="subh">Lifecycle approach</h3>
+  <ol class="steps c3">
+    <li><h3>Foundations</h3><p>Repaired subscription lifecycle data in the middleware layer: trial and subscription dates, abandoned cart, an events API and deep-linked push.</p></li>
+    <li><h3>Prediction</h3><p>Built churn propensity models on behavioral signals to find at-risk users before the post-holiday drop-off.</p></li>
+    <li><h3>Activation</h3><p>Directed email, SMS and push retention strategy: cohort segments, personalized onboarding and win-back journeys on 1st-party data.</p></li>
+  </ol>
+  <h3 class="subh">Behavioral data products</h3>
+  <div class="cards c2">
+    <div class="card"><h3>Viewing-based content feed</h3><p>Found that existing viewing events could be aggregated into a content feed API, enabling campaigns by genre, title and platform where no scalable option existed.</p></div>
+    <div class="card"><h3>Release monitoring</h3><p>Created proactive alerting and a data story to define success for a connected-TV release. Buffering counts dropped, and platform usage guided which devices to monitor first.</p></div>
+  </div>
+</article>
+
+<!-- 02 -->
+<article class="case" id="cs-esp">
+  <p class="label">Case study 02 · Hallmark Media</p>
+  <h2>Multi-brand ESP consolidation</h2>
+  <p class="summary">Unify email, SMS and push platforms across four brands on one enterprise marketing cloud, while keeping SMS compliant.</p>
+  <ul class="metrics">
+    <li><span class="num">4</span><span class="cap">brands in scope, including Canada</span></li>
+    <li><span class="num">3</span><span class="cap">phases: audit, strategy, phased migration</span></li>
+    <li><span class="num">2–3</span><span class="cap">months to build a temporary SMS compliance solution</span></li>
+    <li><span class="num">6+</span><span class="cap">month contract bridge recommended</span></li>
+  </ul>
+  <h3 class="subh">Scope and milestones</h3>
+  <div class="cards c3">
+    <div class="card"><h3>In scope</h3><ul class="plain"><li>Audit ESP use across all brands</li><li>Evaluate target platform fit</li><li>Phased migration plan</li><li>Align Canadian data with CASL</li></ul></div>
+    <div class="card"><h3>Out of scope</h3><ul class="plain"><li>New vendor evaluations</li><li>A separate migration planned in parallel</li><li>Early decommissioning of legacy tools</li></ul></div>
+    <div class="card"><h3>Milestones</h3><ol class="plain"><li>Current-state audit and fit check</li><li>Strategy and migration roadmap</li><li>Phased migrations by contract and readiness</li></ol></div>
+  </div>
+  <h3 class="subh">Compliance and bridge plan</h3>
+  <div class="cards c2">
+    <div class="card"><h3>Compliance risks</h3><ul class="plain"><li>Deletion requests must reach the new platform so SMS stops</li><li>Opt-in status held by the SMS vendor must carry over</li><li>Brand copy and monthly send caps need adjusting</li><li>Overlapping customers need correct identification</li></ul></div>
+    <div class="card"><h3>Bridge plan</h3><ul class="plain"><li>Build a temporary compliance solution in parallel, est. 2–3 months</li><li>Run discovery with MarTech, compliance and the SMS vendor</li><li>Recommend a 6+ month bridge on the incumbent contract</li><li>Resolve open questions: SMS volume, journey count, vendor limits</li></ul></div>
+  </div>
+  <p class="note">Dependencies spanned legal, compliance, marketing, MarTech, IT and third-party vendors outside our control. Vendor names and contract terms are generalized.</p>
+</article>
+
+<!-- 03 -->
+<article class="case" id="cs-stack">
+  <p class="label">Case study 03 · Hallmark Media</p>
+  <h2>The SVOD MarTech stack</h2>
+  <p class="summary">I owned the CRM tools, product data and lifecycle data behind the Hallmark+ subscriber experience. Within my first 90 days I aligned on the state of the middleware data and led fast-track fixes that were holding marketing back.</p>
+  <h3 class="subh">How the stack flows</h3>
+  <ol class="steps c4">
+    <li><h3>Capture</h3><p>Apps on iOS, Android, Roku, LG and Samsung send events through the CMS and config platform.</p></li>
+    <li><h3>Unify</h3><p>Middleware aggregates subscription, payment and entitlement data and passes it downstream.</p></li>
+    <li><h3>Analyze</h3><p>Product and web analytics turn events into funnels, dashboards and alerts.</p></li>
+    <li><h3>Activate</h3><p>Cross-channel CRM and a recommendation engine use the data across email, SMS, push and web.</p></li>
+  </ol>
+  <h3 class="subh">What I owned</h3>
+  <div class="cards c4">
+    <div class="card"><h3>CRM tools</h3><p>Cross-channel CRM, recommendations and analytics services.</p></div>
+    <div class="card"><h3>Product data</h3><p>GA4 and Amplitude: event definitions, dashboards and alerts.</p></div>
+    <div class="card"><h3>Lifecycle data</h3><p>Middleware fixes for trial, subscription, cart and push events.</p></div>
+    <div class="card"><h3>Search and pricing</h3><p>Keyword mapping, Google AI Overviews, pricing and free-trial promos.</p></div>
+  </div>
+  <h3 class="subh">How I ran it</h3>
+  <div class="cards c3">
+    <div class="card"><h3>Vendor model</h3><p>Specialist vendors handled the highly technical work. I owned priorities, requirements and day-to-day delivery.</p></div>
+    <div class="card"><h3>Enablement</h3><p>Built dashboards, training manuals and how-tos so marketing teams could use data on their own.</p></div>
+    <div class="card"><h3>Marketing alignment</h3><p>Worked in step with marketing across the media and retail businesses to fast-track fixes.</p></div>
+  </div>
+</article>
+
+<!-- 04 -->
+<article class="case" id="cs-funnel">
+  <p class="label">Case study 04 · Funnel teardown</p>
+  <h2>Hallmark+ signup funnel</h2>
+  <p class="summary">A teardown of the public signup flow, from landing page to payment, with test ideas for trial conversion and retention.</p>
+  <h3 class="subh">The flow</h3>
+  <ol class="steps c4">
+    <li><h3>Landing</h3><p>Original series, bundled perks and a 7-day free trial, with one clear start-trial call to action.</p></li>
+    <li><h3>Account</h3><p>Name, email and password, plus one consent checkbox covering terms, privacy and the loyalty program.</p></li>
+    <li><h3>Plan</h3><p>Annual leads as best value, monthly follows, and the post-trial charge date is stated up front.</p></li>
+    <li><h3>Payment</h3><p>Card or PayPal, a promo field that warns it voids the free trial, and an auto-renew authorization.</p></li>
+  </ol>
+  <h3 class="subh">Plan architecture and test ideas</h3>
+  <div class="cards c2">
+    <div class="card"><h3>Plan architecture</h3><ul class="plain"><li>Monthly: $8.99 per month</li><li>Annual: $79.99 per year, about $6.67 per month, over 25% savings</li><li>Annual-only perks: welcome, birthday and anniversary gifts and a keepsake ornament</li><li>Shared: originals, next-day channel streaming, $5 monthly coupon</li></ul></div>
+    <div class="card"><h3>Hypotheses to test</h3><ol class="plain"><li>Add a charge-date reminder before trial end and measure trial-to-paid and early cancels</li><li>Compare annual-first framing with a flexibility framing, measuring retention past the holiday peak</li><li>Test a discounted first month against the free trial, since a promo code voids the trial</li></ol></div>
+  </div>
+  <p class="note">Based on the public signup flow, fall 2026. Pricing and copy may have changed. These are hypotheses from reading the flow, not results.</p>
+</article>
+
+<!-- 05 -->
+<article class="case" id="cs-mattel">
+  <p class="label">Case study 05 · Mattel</p>
+  <h2>Marketing data and measurement</h2>
+  <p class="summary">Contract data product manager for consumer reporting and analytics across toy brands, linking marketing, product and IT delivery.</p>
+  <ul class="metrics">
+    <li><span class="num">&gt;40</span><span class="cap">hours a month saved by automated taxonomy requests</span></li>
+    <li><span class="num">3</span><span class="cap">areas I owned: reporting, tagging and privacy, prioritization</span></li>
+    <li><span class="num">5</span><span class="cap">measurement themes in the marketing learning agenda</span></li>
+  </ul>
+  <h3 class="subh">Data operating model</h3>
+  <div class="cards c3">
+    <div class="card"><h3>Marketing tech</h3><p>Ecommerce, CDP, email, SMS and loyalty tools.</p></div>
+    <div class="card"><h3>IT upkeep</h3><p>Maintenance, upgrades and platform integrations.</p></div>
+    <div class="card"><span class="tag">My lane</span><h3>Analytics</h3><p>GA4, tagging and privacy compliance tools.</p></div>
+  </div>
+  <ol class="steps c3" style="margin-top:1.25rem">
+    <li><h3>Grooming</h3><p>Intake, architecture and portfolio review refine each story.</p></li>
+    <li><h3>Prioritization</h3><p>I set business priority for analytics requests.</p></li>
+    <li><h3>Execution</h3><p>An IT data pod and an agency team deliver in sprints.</p></li>
+  </ol>
+  <h3 class="subh">Marketing measurement agenda</h3>
+  <div class="cards c2">
+    <div class="card"><h3>Questions by theme</h3><ul class="plain"><li>Household penetration and depth of purchase</li><li>Brand perception</li><li>Media mix and quality</li><li>Audience targeting</li><li>Creative</li></ul></div>
+    <div class="card"><h3>Measurement methods</h3><ul class="plain"><li>Test and control in matched markets</li><li>Marketing mix modeling</li><li>Brand lift and consumer studies</li><li>Digital delivery and website data</li></ul></div>
+  </div>
+  <p class="note">Test design: heavier media in matched test markets against business-as-usual control markets, read with a data partner’s sales data. Brands, budgets and results are generalized.</p>
+  <h3 class="subh">Lifecycle framework</h3>
+  <div class="chiprow"><span class="k">Marketing lifecycle</span><span class="chip">Capture</span><span class="chip">Nurture</span><span class="chip">Engage</span><span class="chip">Retain and grow</span><span class="chip">Advocate</span></div>
+  <div class="chiprow"><span class="k">Customer lifecycle</span><span class="chip">Shop</span><span class="chip hl">Buy</span><span class="chip">Own</span><span class="chip">Buy more</span><span class="chip">Share</span></div>
+  <div class="chiprow"><span class="k">Loyalty states</span><span class="chip">Unaware</span><span class="chip">Aware</span><span class="chip">Disloyal</span><span class="chip">Occasional or loyal</span><span class="chip">Evangelize</span></div>
+  <p class="note">I used this framework to tie marketing actions to customer lifecycle stages and loyalty states, so measurement and CRM targeted the right moment.</p>
+</article>
+
+<!-- 06 -->
+<article class="case" id="cs-cdp">
+  <p class="label">Case study 06 · MarTech implementation · Company withheld</p>
+  <h2>Getting a CDP approved</h2>
+  <p class="summary">Led the organization through architecture, security, finance and leadership approvals to onboard a customer data platform that works as a headless CRM, enabling faster, scalable and automated consumer engagement.</p>
+  <h3 class="subh">Four approval gates</h3>
+  <ol class="steps c4">
+    <li><h3>Architecture</h3><p>Fit with the data stack.</p></li>
+    <li><h3>Security</h3><p>Data protection review.</p></li>
+    <li><h3>Finance</h3><p>Budget and business case.</p></li>
+    <li><h3>Leadership</h3><p>Executive sign-off.</p></li>
+  </ol>
+  <h3 class="subh">Customer data architecture</h3>
+  <ol class="steps c4">
+    <li><h3>Sources</h3><p>Storefront, app events and order data.</p></li>
+    <li><h3>Warehouse</h3><p>One governed copy of customer data.</p></li>
+    <li><h3>CDP</h3><p>Identity and event tables act as a headless CRM.</p></li>
+    <li><h3>Activation</h3><p>Automation drives email, SMS, push, paid social and on-site personalization.</p></li>
+  </ol>
+  <p class="note">Redrawn from my architecture diagram. Vendor names generalized.</p>
+</article>
+
+<!-- 07 -->
+<article class="case" id="cs-iherb">
+  <p class="label">Case study 07 · iHerb</p>
+  <h2>Personalization and subscriptions</h2>
+  <p class="summary">Senior manager of product management for digital experience and CRM, driving e-commerce growth and omnichannel messaging across 190+ countries.</p>
+  <ul class="metrics">
+    <li><span class="num">27%</span><span class="cap">revenue lift from CDP and AI personalization</span></li>
+    <li><span class="num">&gt;$35M</span><span class="cap">ARR from Autoship &amp; Save</span></li>
+    <li><span class="num">17%</span><span class="cap">lower subscriber churn</span></li>
+    <li><span class="num">$40M</span><span class="cap">YOY revenue from AI/ML personalization</span></li>
+  </ul>
+  <h3 class="subh">AI/ML product personalization</h3>
+  <div class="cards c3">
+    <div class="card"><h3>Team</h3><p>Led data scientists, data engineers and developers building the models.</p></div>
+    <div class="card"><h3>Signal</h3><p>Recommendations built from the products each customer viewed.</p></div>
+    <div class="card"><h3>Surfaces</h3><p>Personalization across web and mobile to sharpen targeting.</p></div>
+  </div>
+  <p class="note">Result: $40M year-over-year revenue and average order value up more than 9%.</p>
+  <h3 class="subh">Recovering carts from known customers</h3>
+  <div class="cards c3">
+    <div class="card"><h3>The program</h3><p>Signed-in customers who carted without buying entered a 2–3 email abandoned-cart campaign with an offer.</p></div>
+    <div class="card"><h3>The gap</h3><p>Many known customers on mobile web and desktop were not signed in when they carted, so they were missed.</p></div>
+    <div class="card"><h3>The fix</h3><p>Sending an identity event recognizes the customer so the campaign can reach them.</p></div>
+  </div>
+  <h3 class="subh">Third-party messaging apps</h3>
+  <div class="cards c3">
+    <div class="card"><h3>Why</h3><p>Top revenue markets used messaging apps heavily, while email and SMS engagement was low.</p></div>
+    <div class="card"><h3>What</h3><p>Led integration of multiple third-party messaging apps across countries.</p></div>
+    <div class="card"><h3>How</h3><p>Customers opt in from their account to receive order updates and offers.</p></div>
+  </div>
+  <p class="note">Examples include LINE and KakaoTalk.</p>
+  <h3 class="subh">Autoship &amp; Save</h3>
+  <ol class="steps c3">
+    <li><h3>Choose</h3><p>Pick the products to subscribe to.</p></li>
+    <li><h3>Schedule</h3><p>Set the delivery cadence.</p></li>
+    <li><h3>Manage</h3><p>Adjust subscriptions anytime.</p></li>
+  </ol>
+  <p class="note">I reimagined and scaled the program, turning behavioral insights into flexible, product-led retention initiatives: &gt;$35M ARR and 17% lower subscriber churn. Perks per the public program page: 5% or more off and free shipping.</p>
+</article>
+
+<!-- 08 -->
+<article class="case" id="cs-ti">
+  <p class="label">Case study 08 · TI Health</p>
+  <h2>Healthcare data intelligence</h2>
+  <p class="summary">Director of product management scaling the team and launching data intelligence tools for targeted healthcare professional and consumer marketing. I launched DOME, a compliance-driven data orchestration platform integrating EHR and identity graphs with third-party systems.</p>
+  <ul class="metrics">
+    <li><span class="num">10+</span><span class="cap">team grown from one</span></li>
+    <li><span class="num">30%</span><span class="cap">better campaign personalization</span></li>
+    <li><span class="num">40%</span><span class="cap">higher client retention</span></li>
+    <li><span class="num">$9M</span><span class="cap">month-over-month impact</span></li>
+  </ul>
+  <h3 class="subh">AFFINITI predictive omnichannel targeting</h3>
+  <p class="summary" style="margin-bottom:1.5rem">AFFINITI uses AI to choose the right medium and message for the right customer across connected TV, email and programmatic.</p>
+  <ol class="steps c4">
+    <li><h3>Signals</h3><p>Audience and identity data.</p></li>
+    <li><h3>Prediction</h3><p>AI models predict responsiveness.</p></li>
+    <li><h3>Channel</h3><p>Connected TV, email or programmatic.</p></li>
+    <li><h3>Message</h3><p>The right message for each person.</p></li>
+  </ol>
+  <p class="note">Based on the public product description.</p>
+</article>
+
+<!-- 09 -->
+<article class="case" id="cs-truecar">
+  <p class="label">Case study 09 · TrueCar</p>
+  <h2>Consumer engagement and programs</h2>
+  <p class="summary">Senior product manager on the consumer side of an automotive marketplace, turning shopper behavior into email programs, data flows and dealer offers.</p>
+  <ul class="metrics">
+    <li><span class="num">9M+</span><span class="cap">monthly shoppers</span></li>
+    <li><span class="num">16K+</span><span class="cap">dealerships nationwide</span></li>
+    <li><span class="num">15%</span><span class="cap">shorter time-to-deal</span></li>
+    <li><span class="num">$3M</span><span class="cap">consumer data architecture rebuild</span></li>
+  </ul>
+  <h3 class="subh">Programs I owned</h3>
+  <div class="cards c2">
+    <div class="card"><span class="tag">$17M YOY revenue</span><h3>Reach program</h3><p>Intelligent engagement with an untapped segment of highly motivated buyers, plus inventory automation that pairs buyers with vehicles. More inventory engagement, showroom visits and sales.</p></div>
+    <div class="card"><span class="tag">$35M YOY revenue</span><h3>OEM incentive platform</h3><p>Owned the Live Prospect Offer incentive platform used by multiple automakers, including FCA, Ford, Volvo and Nissan. Car buyers received special targeted incentives, and OEMs gained a way to reach shoppers.</p></div>
+  </div>
+  <h3 class="subh">Behavioral email programs</h3>
+  <div class="cards c2">
+    <div class="card"><h3>Program design</h3><ul class="plain"><li>Search-triggered retargeting with dynamic local inventory</li><li>Responsive templates for desktop and mobile</li><li>Welcome and prospect nurture journeys at day 6, 13 and 30</li><li>Weekly digests and alerts for returning shoppers</li></ul></div>
+    <div class="card"><h3>Measurement and deliverability</h3><ul class="plain"><li>Daily and monthly deliverability by campaign, to catch dips early</li><li>Message volume by month, campaign and partner</li><li>Monthly email reviews, competitor audits, open-rate and unsubscribe analysis</li><li>A monthly dealer experience pulse survey</li></ul></div>
+  </div>
+  <h3 class="subh">Campaign analysis, end to end</h3>
+  <ol class="steps c3">
+    <li><h3>Premise</h3><p>Marketing and product launched a program email to owners who may have been affected by an automaker buyback.</p></li>
+    <li><h3>Data integrity</h3><p>A duplicate-send issue halted the first launch. I used only the clean relaunch cohort for results.</p></li>
+    <li><h3>Benchmark</h3><p>Open and click rates were compared with the average campaign, plus landing-page visits by call to action.</p></li>
+  </ol>
+  <p class="note">Every analysis followed one template: premise, audience, KPIs, benchmark, page behavior and recommendations. Figures omitted.</p>
+  <h3 class="subh">Dealer offer data flow</h3>
+  <ol class="steps c3">
+    <li><h3>Request</h3><p>A shopper request lands in one table.</p></li>
+    <li><h3>Privacy</h3><p>Personal data stays in a separate store.</p></li>
+    <li><h3>Offer API</h3><p>A service looks up matching vehicles.</p></li>
+    <li><h3>Eligibility</h3><p>ZIP and dealer data narrow the field.</p></li>
+    <li><h3>Distance</h3><p>The closest eligible dealer wins.</p></li>
+    <li><h3>Delivery</h3><p>The offer reaches the dealer by portal or API.</p></li>
+  </ol>
+  <p class="note">Redrawn from a whiteboard design session. System names generalized.</p>
+  <h3 class="subh">Lead capture value exchange</h3>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Feature</th><th>Before email</th><th>After email</th></tr></thead>
+      <tbody>
+        <tr><td>Market average pricing</td><td>Included</td><td>Included</td></tr>
+        <tr><td>Real prices on cars</td><td>Locked</td><td>Included</td></tr>
+        <tr><td>Local inventory</td><td>Locked</td><td>Included</td></tr>
+        <tr><td>Discounted pricing</td><td>Locked</td><td>Included</td></tr>
+        <tr><td>Multiple dealer offers</td><td>Locked</td><td>Included</td></tr>
+        <tr><td>All fees and accessories</td><td>Locked</td><td>Included</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">The pattern: show enough value to earn the email, then unlock price-level detail. Redrawn from a public signup step.</p>
+  <h3 class="subh">How I worked</h3>
+  <div class="cards c3">
+    <div class="card"><h3>Product owner</h3><p>Owned the backlog and priorities, wrote epics and stories, and got them ready for the dev team.</p></div>
+    <div class="card"><h3>Data partner</h3><p>Worked with engineering and analytics on data flows, checking loads with SQL such as daily record counts.</p></div>
+    <div class="card"><h3>Reviewer</h3><p>Ran monthly email reviews and competitor research so decisions rested on evidence.</p></div>
+  </div>
+</article>
+
+<section class="block early" id="early">
+  <h2 class="sec">Early career</h2>
+  <p class="summary" style="margin-bottom:1.5rem">Analytics and CRM foundations before moving into product.</p>
+  <div class="cards c3">
+    <div class="card"><span class="tag">2014–2015</span><h3>Kern Agency</h3><p>Marketing analyst. Cut cost per acquisition 30% with a custom segmentation tool. Launched a CRM that saved $1.3M in labor.</p></div>
+    <div class="card"><span class="tag">2013–2014</span><h3>Princess Cruises</h3><p>Marketing database coordinator. Lifted Europe booking sales more than 8% and onboard spending 5% through geo-segmentation.</p></div>
+    <div class="card"><span class="tag">2012–2013</span><h3>American Communications Group</h3><p>Media buying analytics. Forecasted media buys by market and mentored two junior analysts.</p></div>
+  </div>
+</section>
+
+<section class="block tools" id="toolkit">
+  <h2 class="sec">Toolkit</h2>
+  <div class="cards c3" style="margin-top:1.25rem">
+    <div class="card"><h3>Data and analytics</h3><p>SQL, Snowflake, BigQuery, Redshift, Amplitude, Google Analytics, Adobe Analytics, Tableau, DOMO</p></div>
+    <div class="card"><h3>MarTech and CRM</h3><p>Braze, Iterable, Simon Data, Salesforce, SendGrid, Optimizely, Litmus, Qualtrics</p></div>
+    <div class="card"><h3>AI and automation</h3><p>Claude, ChatGPT, Gemini, OpenAI API, Make.com, Zapier, Perplexity</p></div>
+  </div>
+  <p class="note">M.A., UC Irvine · Certified Scrum Product Owner · Lean Six Sigma Green Belt</p>
+</section>
+
+<section class="contact" id="contact">
+  <p class="eyebrow">Contact</p>
+  <h2 class="sec">Let’s talk</h2>
+  <p class="summary">Product leadership in subscription growth, retention and customer data.</p>
+  <p class="mail"><span id="mail">david.saldana.ma@gmail.com</span><button type="button" id="copy">Copy email</button></p>
+  <p><a href="https://www.linkedin.com/in/david-saldana-a80998159" rel="noopener">linkedin.com/in/david-saldana-a80998159</a></p>
+  <p class="foot">Los Angeles, CA · Updated November 2026</p>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var b=document.getElementById('copy'),m=document.getElementById('mail');
+  if(!b||!m)return;
+  function sel(){var r=document.createRange();r.selectNodeContents(m);var s=window.getSelection();s.removeAllRanges();s.addRange(r)}
+  function done(ok){b.textContent=ok?'Copied':'Press and copy';setTimeout(function(){b.textContent='Copy email'},2000)}
+  b.addEventListener('click',function(){
+    var t=m.textContent.trim();
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){done(true)},function(){sel();done(false)});
+    }else{sel();done(false)}
+  });
+})();
+</script>
+
+</body>
+</html>
